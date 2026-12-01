@@ -1,0 +1,18 @@
+[project]
+name = "market-monitor-pmc"
+version = "0.1.0"
+description = "Market Monitor Dash dashboard — ESILV MSc Financial Engineering (Paul, Camil, Maxence)"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
