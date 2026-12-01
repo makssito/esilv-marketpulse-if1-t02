@@ -19,19 +19,6 @@ class Instrument:
 
 
 DEFAULT_INSTRUMENTS: tuple[Instrument, ...] = (
-    Instrument(ticker="AAPL", bloomberg_ticker="AAPL US Equity", name="Apple Inc."),
-    Instrument(ticker="MSFT", bloomberg_ticker="MSFT US Equity", name="Microsoft Corp."),
-    Instrument(
-        ticker="^GSPC",
-        bloomberg_ticker="SPX Index",
-        name="S&P 500 Index",
-        asset_class="Index",
-    ),
-    Instrument(
-        ticker="EURUSD=X",
-        bloomberg_ticker="EUR Curncy",
-        name="EUR/USD",
-        asset_class="FX",
-        currency="USD",
-    ),
+    Instrument(ticker="NVDA", bloomberg_ticker="NVDA US Equity", name="NVIDIA Corp."),
+    Instrument(ticker="TSLA", bloomberg_ticker="TSLA US Equity", name="Tesla Inc."),
 )

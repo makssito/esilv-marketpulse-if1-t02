@@ -1,6 +1,6 @@
 # Action Plan — Market Monitor PMC (Paul, Camil, Maxence)
 
-Ce plan d'action structure la réalisation du projet final **Market Monitor** jusqu'au tag **`v1.0.0`**, en respectant l'ensemble des critères de notation et bonnes pratiques du cours *Linux, Git & Python*.
+Ce plan d'action structure la réalisation du projet final **Market Monitor** (centré sur les deux actifs **NVIDIA — `NVDA` / `NVDA US Equity`** et **Tesla — `TSLA` / `TSLA US Equity`**) jusqu'au tag **`v1.0.0`**, en respectant l'ensemble des critères de notation et bonnes pratiques du cours *Linux, Git & Python*.
 
 ---
 

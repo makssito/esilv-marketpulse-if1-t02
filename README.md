@@ -3,6 +3,7 @@
 Final project for **ESILV MSc in Financial Engineering — Linux, Git & Python** (Steve ELANGA, 2026–2027).
 
 **Team PMC**: Paul, Camil, Maxence
+**Tracked Instruments**: NVIDIA (`NVDA` / `NVDA US Equity`) and Tesla (`TSLA` / `TSLA US Equity`)
 
 A production-ready **Dash** market monitor that acquires financial time-series data through a unified `PriceSource` interface (Bloomberg `BLPAPI` + open-web fallback + local Parquet cache), computes risk analytics, auto-refreshes, and runs cleanly on Linux via `scripts/run.sh` or Docker.
 
