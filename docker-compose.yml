@@ -1,0 +1,12 @@
+services:
+  market-monitor:
+    build:
+      context: .
+      args:
+        VERSION: "dev"
+    ports:
+      - "8050:8050"
+    environment:
+      - DATA_SOURCE=${DATA_SOURCE:-fallback}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped

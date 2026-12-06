@@ -1,0 +1,39 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local configuration (never commit!)
+.env
+.env.local
+credentials.json
+*.pem
+*.key
+
+# Raw, bulk, or licensed data & caches
+data/raw/
+data/cache/
+*.parquet
+*.db
+*.sqlite3
+
+# Logs & notebooks
+logs/
+*.log
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+# Enforce LF line endings on shell scripts so they run cleanly on Linux
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
