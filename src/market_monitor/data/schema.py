@@ -7,6 +7,8 @@ from dataclasses import dataclass
 import pandas as pd
 
 PRICE_COLUMNS: tuple[str, ...] = ("open", "high", "low", "close", "volume")
+DEFAULT_LOOKBACK_DAYS: int = 365
+DEFAULT_FREQUENCY: str = "1d"
 
 
 class SourceError(RuntimeError):
@@ -15,18 +17,41 @@ class SourceError(RuntimeError):
 
 @dataclass(frozen=True)
 class Instrument:
-    """Immutable descriptor of a tracked financial instrument."""
+    """Immutable descriptor of a tracked financial instrument or benchmark index."""
 
     ticker: str
     bloomberg_ticker: str
     name: str
+    exchange: str = "NASDAQ"
     asset_class: str = "Equity"
     currency: str = "USD"
+    is_benchmark: bool = False
 
+
+BENCHMARK_INSTRUMENT = Instrument(
+    ticker="^GSPC",
+    bloomberg_ticker="SPX Index",
+    name="S&P 500 Index",
+    exchange="US Index (S&P DJI)",
+    asset_class="Index",
+    currency="USD",
+    is_benchmark=True,
+)
 
 DEFAULT_INSTRUMENTS: tuple[Instrument, ...] = (
-    Instrument(ticker="NVDA", bloomberg_ticker="NVDA US Equity", name="NVIDIA Corp."),
-    Instrument(ticker="TSLA", bloomberg_ticker="TSLA US Equity", name="Tesla Inc."),
+    Instrument(
+        ticker="NVDA",
+        bloomberg_ticker="NVDA US Equity",
+        name="NVIDIA Corp.",
+        exchange="NASDAQ",
+    ),
+    Instrument(
+        ticker="TSLA",
+        bloomberg_ticker="TSLA US Equity",
+        name="Tesla Inc.",
+        exchange="NASDAQ",
+    ),
+    BENCHMARK_INSTRUMENT,
 )
 
 
