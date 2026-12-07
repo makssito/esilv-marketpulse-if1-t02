@@ -2,8 +2,9 @@
 
 Final project for **ESILV MSc in Financial Engineering — Linux, Git & Python** (Steve ELANGA, 2026–2027).
 
-**Team PMC**: Paul, Camil, Maxence
-**Tracked Instruments**: NVIDIA (`NVDA` / `NVDA US Equity`) and Tesla (`TSLA` / `TSLA US Equity`)
+**Team PMC**: Paul, Camil, Maxence *(Référent : Maxence)*
+**Market Universe (`2 + 1`)**: NVIDIA (`NVDA` / `NVDA US Equity`), Tesla (`TSLA` / `TSLA US Equity`), and shared benchmark **S&P 500** (`^GSPC` / `SPX Index`) over a 1-year daily window.
+**Project Scope**: see [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) and [ACTION_PLAN.md](ACTION_PLAN.md).
 
 A production-ready **Dash** market monitor that acquires financial time-series data through a unified `PriceSource` interface (Bloomberg `BLPAPI` + open-web fallback + local Parquet cache), computes risk analytics, auto-refreshes, and runs cleanly on Linux via `scripts/run.sh` or Docker.
 
@@ -39,8 +40,8 @@ Python_Project_PMC/
 ### On Linux / WSL (Course Requirement)
 
 ```bash
-git clone https://github.com/makssito/Python_Project_PMC.git
-cd Python_Project_PMC
+git clone https://github.com/makssito/esilv-marketpulse-if1-t02.git
+cd esilv-marketpulse-if1-t02
 cp .env.example .env
 chmod +x scripts/run.sh
 ./scripts/run.sh
