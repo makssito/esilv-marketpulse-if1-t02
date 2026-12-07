@@ -23,8 +23,11 @@ def sample_prices() -> pd.Series:
 
 def test_default_instruments_defined() -> None:
     tickers = {inst.ticker for inst in DEFAULT_INSTRUMENTS}
-    assert tickers == {"NVDA", "TSLA"}
-    assert all(inst.bloomberg_ticker for inst in DEFAULT_INSTRUMENTS)
+    benchmarks = [inst for inst in DEFAULT_INSTRUMENTS if inst.is_benchmark]
+    assert tickers == {"NVDA", "TSLA", "^GSPC"}
+    assert len(benchmarks) == 1
+    assert benchmarks[0].ticker == "^GSPC"
+    assert all(inst.bloomberg_ticker and inst.exchange for inst in DEFAULT_INSTRUMENTS)
 
 
 def test_drawdown_is_never_positive(sample_prices: pd.Series) -> None:
