@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 
 from dash import Dash, dcc, html
+from flask import Response, jsonify
 
 from market_monitor.config import Settings, configure_logging
 from market_monitor.data.schema import DEFAULT_INSTRUMENTS
@@ -43,6 +44,20 @@ def create_app() -> Dash:
         ],
         style={"maxWidth": "1100px", "margin": "2rem auto", "fontFamily": "sans-serif"},
     )
+
+    @dash_app.server.route("/health")
+    def health() -> tuple[Response, int]:
+        return (
+            jsonify(
+                {
+                    "status": "ok",
+                    "version": settings.app_version,
+                    "data_source": settings.data_source,
+                }
+            ),
+            200,
+        )
+
     return dash_app
 
 
