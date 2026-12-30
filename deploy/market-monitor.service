@@ -1,0 +1,23 @@
+[Unit]
+Description=Market Monitor PMC Dash Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=svc-dash
+Group=svc-dash
+WorkingDirectory=/opt/market-monitor
+EnvironmentFile=-/opt/market-monitor/.env
+Environment=PYTHONPATH=/opt/market-monitor/src
+ExecStart=/opt/market-monitor/.venv/bin/gunicorn \
+    --bind 127.0.0.1:8050 \
+    --workers 2 \
+    --access-logfile - \
+    --error-logfile - \
+    market_monitor.app.main:server
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
