@@ -1,17 +1,43 @@
-"""Time-series analytics and risk metrics."""
+"""Time-series performance, comparison, and risk analytics."""
 
 from market_monitor.analytics.risk import (
+    InstrumentMetrics,
     annualised_vol,
+    compute_universe_metrics,
+    correlation_matrix,
+    cumulative_returns,
     drawdown,
+    excess_total_return,
+    max_drawdown,
+    normalize_base_100,
+    portfolio_returns,
+    portfolio_vol,
+    relative_performance_spread,
+    rolling_correlation,
+    rolling_vol,
     sharpe_ratio,
     simple_returns,
+    total_return,
     var_historical,
 )
 
 __all__ = [
+    "InstrumentMetrics",
     "annualised_vol",
+    "compute_universe_metrics",
+    "correlation_matrix",
+    "cumulative_returns",
     "drawdown",
+    "excess_total_return",
+    "max_drawdown",
+    "normalize_base_100",
+    "portfolio_returns",
+    "portfolio_vol",
+    "relative_performance_spread",
+    "rolling_correlation",
+    "rolling_vol",
     "sharpe_ratio",
     "simple_returns",
+    "total_return",
     "var_historical",
 ]
