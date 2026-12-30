@@ -23,7 +23,7 @@ class Settings:
     app_host: str = os.getenv("APP_HOST", "0.0.0.0")
     app_port: int = int(os.getenv("APP_PORT", "8050"))
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
-    app_version: str = os.getenv("APP_VERSION", "dev")
+    app_version: str = os.getenv("APP_VERSION", "1.0.0")
 
 
 def configure_logging(level: str = "INFO") -> None:
