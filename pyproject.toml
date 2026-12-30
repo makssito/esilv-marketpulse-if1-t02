@@ -1,6 +1,6 @@
 [project]
 name = "market-monitor-pmc"
-version = "0.1.0"
+version = "1.0.0"
 description = "Market Monitor Dash dashboard — ESILV MSc Financial Engineering (Paul, Camil, Maxence)"
 readme = "README.md"
 requires-python = ">=3.12"
