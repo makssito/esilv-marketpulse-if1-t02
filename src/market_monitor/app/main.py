@@ -1,4 +1,4 @@
-"""Minimal Dash application entry point (Phase 0 skeleton).
+"""MarketPulse Dash application entry point.
 
 Exposes `app` and `server` so Gunicorn can serve `market_monitor.app.main:server`.
 """
@@ -7,43 +7,33 @@ from __future__ import annotations
 
 import logging
 
-from dash import Dash, dcc, html
+from dash import Dash
 from flask import Response, jsonify
 
+from market_monitor.app.callbacks import register_callbacks
+from market_monitor.app.layout import INDEX_STRING, build_layout
 from market_monitor.config import Settings, configure_logging
-from market_monitor.data.schema import DEFAULT_INSTRUMENTS
+from market_monitor.data.factory import build_price_source
+from market_monitor.data.source import PriceSource
 
 settings = Settings()
 configure_logging(settings.log_level)
 log = logging.getLogger(__name__)
 
 
-def create_app() -> Dash:
-    """Build and configure the Dash application instance."""
-    dash_app = Dash(__name__, title="Market Monitor PMC")
-    options = [
-        {"label": f"{inst.name} ({inst.ticker})", "value": inst.ticker}
-        for inst in DEFAULT_INSTRUMENTS
-    ]
+def create_app(
+    app_settings: Settings | None = None,
+    price_source: PriceSource | None = None,
+) -> Dash:
+    """Build and configure the MarketPulse Dash application instance."""
+    cfg = app_settings or settings
+    source = price_source or build_price_source(cfg)
 
-    dash_app.layout = html.Div(
-        [
-            html.H1("Market Monitor — PMC"),
-            html.P(
-                f"Version: {settings.app_version} | Source: {settings.data_source} "
-                "(Project skeleton — full dashboard coming in Phase 2)"
-            ),
-            dcc.Dropdown(
-                id="ticker-dropdown",
-                options=options,
-                value=DEFAULT_INSTRUMENTS[0].ticker,
-                clearable=False,
-            ),
-            dcc.Interval(id="refresh-interval", interval=60_000, n_intervals=0),
-            dcc.Graph(id="price-chart"),
-        ],
-        style={"maxWidth": "1100px", "margin": "2rem auto", "fontFamily": "sans-serif"},
-    )
+    dash_app = Dash(__name__, title="MarketPulse — PMC")
+    dash_app.index_string = INDEX_STRING
+    dash_app.layout = build_layout(cfg)
+
+    register_callbacks(dash_app, source=source, settings=cfg)
 
     @dash_app.server.route("/health")
     def health() -> tuple[Response, int]:
@@ -51,8 +41,8 @@ def create_app() -> Dash:
             jsonify(
                 {
                     "status": "ok",
-                    "version": settings.app_version,
-                    "data_source": settings.data_source,
+                    "version": cfg.app_version,
+                    "data_source": cfg.data_source,
                 }
             ),
             200,
